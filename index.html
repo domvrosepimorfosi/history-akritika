@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Ιστορία &amp; Νεοελληνική Λογοτεχνία</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f5f0;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 15px 10px;
+      background: #f0e8da;
+      border-bottom: 2px solid #c9b79a;
+    }
+
+    .logo {
+      max-width: 144px; /* 10% μικρότερο από 160px */
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    header h1 {
+      margin: 5px 0 10px;
+      font-size: 1.6rem;
+      color: #4a2a1f;
+    }
+
+    .intro {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .intro p {
+      margin: 3px 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 20px auto 40px;
+      padding: 0 15px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #c9b79a;
+      padding-bottom: 5px;
+    }
+
+    .tab-button {
+      border: none;
+      background: #e2d4bf;
+      padding: 8px 12px;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #4a2a1f;
+    }
+
+    .tab-button:hover {
+      background: #d7c6a8;
+    }
+
+    .tab-button.active {
+      background: #4a2a1f;
+      color: #fdf9f2;
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+      background: #fffaf2;
+      border: 1px solid #d8c7aa;
+      border-radius: 0 8px 8px 8px;
+      padding: 15px 15px 20px;
+      margin-bottom: 20px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h2 {
+      margin-top: 0;
+      color: #4a2a1f;
+    }
+
+    .image-wrapper {
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+
+    .image-wrapper img {
+      max-width: 50%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbb89c;
+    }
+
+    details {
+      margin: 8px 0;
+      background: #fdf7ec;
+      border-radius: 6px;
+      border: 1px solid #e2d4bf;
+      padding: 5px 10px 8px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #4a2a1f;
+    }
+
+    details summary::-webkit-details-marker {
+      color: #4a2a1f;
+    }
+
+    .song-text {
+      white-space: pre-wrap;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    /* Γλωσσάρι με hover */
+    .gloss {
+      border-bottom: 1px dotted #b6732f;
+      cursor: help;
+      position: relative;
+    }
+
+    .gloss::after {
+      content: attr(title);
+      position: absolute;
+      left: 0;
+      bottom: 120%;
+      background: #2f2b26;
+      color: #fdf9ef;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      white-space: normal;
+      max-width: 260px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+      z-index: 10;
+    }
+
+    .gloss:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Πίνακας Μέρος Β */
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    table.info-table th,
+    table.info-table td {
+      border: 1px solid #c9b79a;
+      padding: 6px;
+      vertical-align: top;
+    }
+
+    table.info-table th {
+      background: #efe0c5;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 10px 20px;
+      font-size: 0.85rem;
+      background: #f0e8da;
+      border-top: 2px solid #c9b79a;
+      color: #4a2a1f;
+    }
+
+    .group-name {
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .group-name input {
+      margin-left: 6px;
+      padding: 3px 6px;
+      font-size: 0.9rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .meta-row label {
+      margin-right: 4px;
+    }
+
+    .meta-row input {
+      padding: 3px 6px;
+      font-size: 0.9rem;
+    }
+
+    .print-button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #4a2a1f;
+      background: #fdf7ec;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #4a2a1f;
+    }
+
+    .print-button:hover {
+      background: #f0e0c3;
+    }
+
+    @media (max-width: 700px) {
+      .tabs {
+        flex-direction: column;
+      }
+
+      .tab-button {
+        border-radius: 6px;
+      }
+
+      .tab-content {
+        border-radius: 8px;
+      }
+
+      .image-wrapper img {
+        max-width: 70%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="greek logo.png" alt="Ελληνικό λογότυπο" class="logo">
+  <h1>Ιστορία &amp; Νεοελληνική Λογοτεχνία</h1>
+  <div class="intro">
+    <p><strong>Τάξη:</strong> Β’ Γυμνασίου</p>
+    <p><strong>Μάθημα:</strong> Ιστορία</p>
+    <p><strong>Θέμα:</strong> Η καθημερινή ζωή των ακριτών και οι σχέσεις με Άραβες / Σαρακηνούς / Τούρκους μέσα από τα ακριτικά τραγούδια</p>
+    <p><strong>Κεντρικό ερώτημα ομάδων:</strong> «Ποιες πληροφορίες για την καθημερινή ζωή των ακριτών και τις σχέσεις τους με τους Άραβες μας δίνουν τα ακριτικά τραγούδια;»</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Κουμπιά Tabs -->
+  <div class="tabs">
+    <button class="tab-button active" data-tab="omadaA">Ομάδα Α – «Ο θάνατος του Διγενή»</button>
+    <button class="tab-button" data-tab="omadaB">Ομάδα Β – «Του μικρού Βλαχόπουλου»</button>
+    <button class="tab-button" data-tab="omadaG">Ομάδα Γ – «Του Γιάννου, γιου του Ανδρόνικου»</button>
+    <button class="tab-button" data-tab="omadaD">Ομάδα Δ – «Του κάστρου της Ωριάς»</button>
+    <button class="tab-button" data-tab="omadaE">Ομάδα Ε – «Το άσμα του Αρμούρη»</button>
+  </div>
+
+  <!-- ΟΜΑΔΑ Α -->
+  <section id="omadaA" class="tab-content active">
+    <h2>Ομάδα Α – «Ο θάνατος του Διγενή»</h2>
+
+    <div class="image-wrapper">
+      <img src="1.png" alt="Απεικόνιση για το τραγούδι Ο θάνατος του Διγενή">
+    </div>
+
+    <details open>
+      <summary>Μέρος Α – Πρώτη ανάγνωση</summary>
+      <p>
+        Διαβάζουμε το τραγούδι. Σημειώνουμε στο γλωσσάρι τις λέξεις που δεν καταλαβαίνουμε.
+        Ρίχνουμε δεύτερη ματιά: με χρώμα 1 υπογραμμίζουμε στοιχεία για καθημερινή ζωή,
+        με χρώμα 2 στοιχεία για σχέσεις / συγκρούσεις με Άραβες / Σαρακηνούς / Τούρκους.
+      </p>
+      <div class="song-text">
+Ο Διγενής <span class="gloss" title="είμαι στα τελευταία μου, βρίσκομαι λίγο πριν πεθάνω.">ψυχομαχεί</span> κ' η γη τόνε <span class="gloss" title="φοβίζει πολύ.">τρομάσσει</span>.
+Βροντά κι' αστράφτει ο ουρανός και <span class="gloss" title="κουνιέται δυνατά, σείεται.">σειέτ'</span> ο απάνω κόσμος,
+κι' ο κάτω κόσμος άνοιξε και τρίζουν τα <span class="gloss" title="η βάση ενός κτιρίου, εκεί που στηρίζεται.">θεμέλια</span>,
+κ' η πλάκα τον ανατριχιά πως θα τόνε σκεπάση,
+πως θα σκεπάση τον <span class="gloss" title="αετός.">αϊτό</span> τση γης τον <span class="gloss" title="πολύ γενναίος, θαρραλέος.">αντρειωμένο</span>.
+Σπίτι δεν τον εσκέπαζε, <span class="gloss" title="σπήλαιο, σπηλιά.">σπήλιο</span> δεν τον εχώρει,
+τα όρη <span class="gloss" title="περνούσε πάνω από κάτι με μεγάλα βήματα.">εδιασκέλιζε</span>, βουνού κορφαίς επήδα,
+<span class="gloss" title="βράχος, μικρός γκρεμός, απότομη πλαγιά.">χαράκι</span>' <span class="gloss" title="ξερίζωνε βράχια/χώμα, τα γκρέμιζε.">αμαδολόγανε</span> και <span class="gloss" title="δέντρα με τις ρίζες τους, πολύ γερά ριζωμένα.">ριζιμιά</span> ξεκούνειε.
+'Σ το <span class="gloss" title="το πρώτο δυνατό χτύπημα, το σπρώξιμο.">βίτσιμά</span> πιανε πουλιά, 'ς το πέταμα γεράκια,
+'ς το <span class="gloss" title="τρέξιμο.">γλάκιο</span> και 'ς το πήδημα τα <span class="gloss" title="ελάφια.">λάφια</span> και τα <span class="gloss" title="άγρια ζώα.">αγρίμια</span>.
+<span class="gloss" title="ζηλεύει.">Ζηλεύγει</span> ο Χάρος με <span class="gloss" title="κρυφή επίθεση, ενέδρα.">χωσιά</span>, μακρά τόνε <span class="gloss" title="παραφυλάει, παρακολουθεί από μακριά.">βιγλίζει</span>,
+κ' <span class="gloss" title="πλήγωσε.">ελάβωσέ</span> του την καρδιά και τη ψυχή του πήρε.
+Τρίτη εγεννήθη ο Διγενής και Τρίτη θα πεθάνη.
+Πιάνει καλεί τους φίλους του κι' όλους τους αντρειωμένους,
+νά ρθη ο Μηνάς κι' ο Μαυραϊλής, νά ρθη κι' ο γιος του Δράκου
+νά ρθη κι' ο Τρεμαντάχειλος, που τρέμει η γη κι' ο κόσμος.
+Κ' επήγαν και τον ηύρανε 'ς τον κάμπο ξαπλωμένο.
+Βογγάει, τρέμουν τα βουνά, βογγάει, τρέμουν οι κάμποι.
+"Σαν τι να σ' ηύρε Διγενή, και θέλεις να πεθάνης;
+-Φίλοι, καλώς ωρίσατε, φίλοι κι' αγαπημένοι,
+συχάσατε, καθήσατε κ' εγώ σας <span class="gloss" title="διηγούμαι, λέω μια ιστορία.">αφηγειέμαι</span>.
+Της <span class="gloss" title="η αραβική περιοχή, τα μέρη όπου ζουν Άραβες.">Αραβίνας</span> τα βουνά, της Σύρας τα <span class="gloss" title="χαμηλά μέρη ανάμεσα σε βουνά, φαράγγια.">λαγκάδια</span>,
+που κει συνδυό δεν περπατούν, συντρείς δεν κουβεντιάζουν,
+παρά πενήντα κ' εκατό, και πάλε φόβο νέχουν,
+κ' εγώ μονάχος πέρασα <span class="gloss" title="περπατώντας, όχι καβάλα σε άλογο.">πεζός</span> κι' <span class="gloss" title="οπλισμένος, φορτωμένος με όπλα.">αρματωμένος</span>,
+με <span class="gloss" title="σπαθί όσο τέσσερις πιθαμές, πολύ μεγάλο.">τετραπίθαμο σπαθί</span>, με τρεις <span class="gloss" title="παλιό μέτρο μήκους, περίπου 2 μέτρα.">οργυαίς</span> <span class="gloss" title="μακρύ όπλο με αιχμή, λόγχη.">κοντάρι</span>.
+      </div>
+    </details>
+
+    <details>
+      <summary>Γλωσσάρι</summary>
+      <ul>
+        <li><strong>ψυχομαχώ:</strong> είμαι στα τελευταία μου, βρίσκομαι λίγο πριν πεθάνω.</li>
+        <li><strong>τρομάσσει:</strong> φοβίζει πολύ.</li>
+        <li><strong>σειέται:</strong> κουνιέται δυνατά, σείεται.</li>
+        <li><strong>θεμέλια:</strong> η βάση ενός κτιρίου, εκεί που στηρίζεται.</li>
+        <li><strong>αϊτός:</strong> αετός.</li>
+        <li><strong>αντρειωμένος:</strong> πολύ γενναίος, θαρραλέος.</li>
+        <li><strong>σπήλιο:</strong> σπήλαιο, σπηλιά.</li>
+        <li><strong>εδιασκέλιζε:</strong> περνούσε πάνω από κάτι με μεγάλα βήματα.</li>
+        <li><strong>χαράκι:</strong> βράχος, μικρός γκρεμός, απότομη πλαγιά.</li>
+        <li><strong>ριζιμιά:</strong> δέντρα με τις ρίζες τους, πολύ γερά ριζωμένα.</li>
+        <li><strong>αμαδολόγανε:</strong> ξερίζωνε βράχια/χώμα, τα γκρέμιζε.</li>
+        <li><strong>βίτσιμα:</strong> το πρώτο δυνατό χτύπημα, το σπρώξιμο.</li>
+        <li><strong>γλάκιο:</strong> τρέξιμο.</li>
+        <li><strong>λάφια:</strong> ελάφια.</li>
+        <li><strong>αγρίμια:</strong> άγρια ζώα.</li>
+        <li><strong>ζηλεύγει:</strong> ζηλεύει.</li>
+        <li><strong>χωσιά:</strong> κρυφή επίθεση, ενέδρα.</li>
+        <li><strong>βιγλίζει:</strong> παραφυλάει, παρακολουθεί από μακριά.</li>
+        <li><strong>ελάβωσε:</strong> πλήγωσε.</li>
+        <li><strong>αφηγειέμαι:</strong> διηγούμαι, λέω μια ιστορία.</li>
+        <li><strong>Αραβίνα:</strong> η αραβική περιοχή, τα μέρη όπου ζουν Άραβες.</li>
+        <li><strong>λαγκάδια:</strong> χαμηλά μέρη ανάμεσα σε βουνά, φαράγγια.</li>
+        <li><strong>οργυά:</strong> παλιό μέτρο μήκους, περίπου 2 μέτρα.</li>
+        <li><strong>τετραπίθαμο σπαθί:</strong> σπαθί όσο τέσσερις πιθαμές, πολύ μεγάλο.</li>
+        <li><strong>κοντάρι:</strong> μακρύ όπλο με αιχμή, λόγχη.</li>
+        <li><strong>πεζός:</strong> περπατώντας, όχι καβάλα σε άλογο.</li>
+        <li><strong>αρματωμένος:</strong> οπλισμένος, φορτωμένος με όπλα.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Καθοδηγητικές ερωτήσεις – «Ο θάνατος του Διγενή»</summary>
+      <ol>
+        <li>Ποια ρήματα δείχνουν ότι ο Διγενής είναι συνεχώς σε κίνηση (βουνά, χαράδρες, κυνήγι κτλ.);</li>
+        <li>Σε ποια μέρη λέει ότι περνούσε μόνος (βουνά, λαγκάδια συνδεμένα με την «Αραβίνα»);</li>
+        <li>Τι μας λέει αυτό για τη δουλειά και την καθημερινότητά του;</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Μέρος Β – Πίνακας πληροφοριών</summary>
+      <p><strong>Οδηγία:</strong> Συμπληρώνουμε τουλάχιστον 4 γραμμές (2 για καθημερινή ζωή, 2 για σχέσεις).</p>
+
+      <div class="meta-row">
+        <label for="date-omadaA">Ημερομηνία:</label>
+        <input id="date-omadaA" type="date">
+        <label for="section-omadaA">Τμήμα:</label>
+        <input id="section-omadaA" type="text" placeholder="π.χ. Β2">
+      </div>
+
+      <div class="group-name">
+        <label for="group-name-omadaA">Όνομα ομάδας:</label>
+        <input id="group-name-omadaA" type="text" placeholder="Π.χ. Ομάδα Α">
+      </div>
+
+      <table id="table-omadaA" class="info-table">
+        <thead>
+          <tr>
+            <th>Στίχος ή λέξη-κλειδί από το τραγούδι</th>
+            <th>Τι μας λέει για την καθημερινή ζωή των ακριτών;</th>
+            <th>Τι μας λέει για τις σχέσεις με Άραβες / Σαρακηνούς / Τούρκους;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="print-button"
+              onclick="printTable('table-omadaA','group-name-omadaA','date-omadaA','section-omadaA')">
+        Εκτύπωση πίνακα
+      </button>
+    </details>
+  </section>
+
+  <!-- ΟΜΑΔΑ Β -->
+  <section id="omadaB" class="tab-content">
+    <h2>Ομάδα Β – «Του μικρού Βλαχόπουλου»</h2>
+
+    <div class="image-wrapper">
+      <img src="2.png" alt="Απεικόνιση για το τραγούδι Του μικρού Βλαχόπουλου">
+    </div>
+
+    <details open>
+      <summary>Μέρος Α – Πρώτη ανάγνωση</summary>
+      <p>
+        Διαβάζουμε το τραγούδι. Σημειώνουμε στο γλωσσάρι τις λέξεις που δεν καταλαβαίνουμε.
+        Ρίχνουμε δεύτερη ματιά: με χρώμα 1 υπογραμμίζουμε στοιχεία για καθημερινή ζωή,
+        με χρώμα 2 στοιχεία για σχέσεις / συγκρούσεις με Άραβες / Σαρακηνούς / Τούρκους.
+      </p>
+      <div class="song-text">
+Ο Κωσταντίνος ο μικρός κι' ο Αλέξης ο αντρειωμένος,
+και το μικρό Βλαχόπουλο, ο <span class="gloss" title="αυτός που πολεμάει στα κάστρα, ειδικός στον πόλεμο των κάστρων.">καστροπολεμίτης</span>,
+αντάμα τρων και πίνουνε και <span class="gloss" title="μιλούν ήρεμα και ευχάριστα.">γλυκοκουβεντιάζουν</span>,
+κι' αντάμα έχουν τους <span class="gloss" title="τα άλογά τους (συχνή λέξη για άλογα στα δημοτικά).">μαύρους</span> των 'ς τον πλάτανο δεμένους.
+Του Κώστα τρώει τα σίδερα, τ' Αλέξη τα <span class="gloss" title="πέτρες.">λιθάρια</span>,
+και του μικρού Βλαχόπουλου τα δέντρα ξερριζώνει.
+Κ' εκεί που τρώγαν κ' έπιναν και που <span class="gloss" title="γλεντούσαν, διασκέδαζαν.">χαροκοπούσαν</span>,
+πουλάκι πήγε κ' έκατσε δεξιά μεριά 'ς την τάβλα.
+Δεν κελάϊδούσε σαν πουλί, δεν έλεε σαν αηδόνι,
+μόν' ελαλούσε κ' έλεγε ναθρωπινή κουβέντα.
+"Εσείς τρώτε και πίνετε και <span class="gloss" title="τραγουδάτε σιγανά, γλυκά.">λιανοτραγουδάτε</span>,
+και πίσω σας <span class="gloss" title="λεηλατούν, επιτίθενται για να κλέψουν.">κουρσεύουνε</span> <span class="gloss" title="Άραβες πολεμιστές/πειρατές της εποχής.">Σαρακηνοϊ</span> <span class="gloss" title="πειρατές.">κουρσάροι</span>.
+Πήραν τ' Αλέξη τα παιδιά, του Κώστα τη γυναίκα,
+και του μικρού Βλαχόπουλου την αρραβωνιασμένη."
+
+[….]
+
+Επήγε το Βλαχόπουλο 'ς τη <span class="gloss" title="σκοπιά, παρατηρητήριο στα σύνορα.">βίγλα</span> να <span class="gloss" title="με το βλέμμα, παρακολουθεί.">βιγλίση</span>.
+Βλέπει <span class="gloss" title="το τουρκικό στράτευμα.">Τουρκιά</span> <span class="gloss" title="Άραβες πολεμιστές/πειρατές της εποχής.">Σαρακηνούς</span> κι' <span class="gloss" title="Μαυριτανοί/μαύροι πολεμιστές (όρος της εποχής).">Αράπηδες</span> κουρσάρους,
+πλάγια <span class="gloss" title="γίνονταν κόκκινα, γεμάτα αίμα.">κοκκινίζαν</span>.
+'ρχισε να τους <span class="gloss" title="μετράει με το μάτι πόσοι είναι.">διαμετράη</span>, <span class="gloss" title="μετρήματα, υπολογισμοί του αριθμού.">διαμετρημούς</span> δεν είχαν.
+
+[….]
+      </div>
+    </details>
+
+    <details>
+      <summary>Γλωσσάρι</summary>
+      <ul>
+        <li><strong>καστροπολεμίτης:</strong> αυτός που πολεμάει στα κάστρα, ειδικός στον πόλεμο των κάστρων.</li>
+        <li><strong>γλυκοκουβεντιάζουν:</strong> μιλούν ήρεμα και ευχάριστα.</li>
+        <li><strong>μαύροι (των):</strong> τα άλογά τους.</li>
+        <li><strong>λιθάρια:</strong> πέτρες.</li>
+        <li><strong>χαροκοπούσαν:</strong> γλεντούσαν, διασκέδαζαν.</li>
+        <li><strong>λιανοτραγουδάτε:</strong> τραγουδάτε σιγανά, γλυκά.</li>
+        <li><strong>κουρσεύουνε:</strong> λεηλατούν, επιτίθενται για να κλέψουν.</li>
+        <li><strong>Σαρακηνοί:</strong> Άραβες πολεμιστές/πειρατές της εποχής.</li>
+        <li><strong>κουρσάροι:</strong> πειρατές.</li>
+        <li><strong>βίγλα:</strong> σκοπιά, παρατηρητήριο στα σύνορα.</li>
+        <li><strong>Τουρκιά:</strong> το τουρκικό στράτευμα.</li>
+        <li><strong>Αράπηδες:</strong> Μαυριτανοί/μαύροι πολεμιστές (όρος της εποχής).</li>
+        <li><strong>κοκκινίζαν (τα πλάγια):</strong> γίνονταν κόκκινα, γεμάτα αίμα.</li>
+        <li><strong>διαμετρά:</strong> μετράει με το μάτι πόσοι είναι.</li>
+        <li><strong>διαμετρημούς:</strong> μετρήματα, υπολογισμοί του αριθμού.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Καθοδηγητικές ερωτήσεις – «Του μικρού Βλαχόπουλου»</summary>
+      <ol>
+        <li>Τι κάνουν οι τρεις ήρωες στην αρχή; Πώς περνούν την ώρα τους;</li>
+        <li>Πώς παρουσιάζονται τα άλογά τους (πόσο δυνατά, τι τρώνε); Τι δείχνει αυτό για τη ζωή των ακριτών;</li>
+        <li>Τι πληροφορία φέρνει το πουλάκι για τους Σαρακηνούς; Τι είδους σχέσεις / επαφές αποκαλύπτονται;</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Μέρος Β – Πίνακας πληροφοριών</summary>
+      <p><strong>Οδηγία:</strong> Συμπληρώνουμε τουλάχιστον 4 γραμμές (2 για καθημερινή ζωή, 2 για σχέσεις).</p>
+
+      <div class="meta-row">
+        <label for="date-omadaB">Ημερομηνία:</label>
+        <input id="date-omadaB" type="date">
+        <label for="section-omadaB">Τμήμα:</label>
+        <input id="section-omadaB" type="text" placeholder="π.χ. Β2">
+      </div>
+
+      <div class="group-name">
+        <label for="group-name-omadaB">Όνομα ομάδας:</label>
+        <input id="group-name-omadaB" type="text" placeholder="Π.χ. Ομάδα Β">
+      </div>
+
+      <table id="table-omadaB" class="info-table">
+        <thead>
+          <tr>
+            <th>Στίχος ή λέξη-κλειδί από το τραγούδι</th>
+            <th>Τι μας λέει για την καθημερινή ζωή των ακριτών;</th>
+            <th>Τι μας λέει για τις σχέσεις με Άραβες / Σαρακηνούς / Τούρκους;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="print-button"
+              onclick="printTable('table-omadaB','group-name-omadaB','date-omadaB','section-omadaB')">
+        Εκτύπωση πίνακα
+      </button>
+    </details>
+  </section>
+
+  <!-- ΟΜΑΔΑ Γ -->
+  <section id="omadaG" class="tab-content">
+    <h2>Ομάδα Γ – «Του Γιάννου, γιου του Ανδρόνικου»</h2>
+
+    <div class="image-wrapper">
+      <img src="3.png" alt="Απεικόνιση για το τραγούδι Του Γιάννου, γιου του Ανδρόνικου">
+    </div>
+
+    <details open>
+      <summary>Μέρος Α – Πρώτη ανάγνωση</summary>
+      <p>
+        Διαβάζουμε το τραγούδι. Σημειώνουμε στο γλωσσάρι τις λέξεις που δεν καταλαβαίνουμε.
+        Ρίχνουμε δεύτερη ματιά: με χρώμα 1 υπογραμμίζουμε στοιχεία για καθημερινή ζωή,
+        με χρώμα 2 στοιχεία για σχέσεις / συγκρούσεις με Άραβες / Σαρακηνούς / Τούρκους.
+      </p>
+      <div class="song-text">
+Κάτου 'ς την άσπρη πέτρα και 'ς το κρυό νερό,
+εκεί κείτεται ο Γιάννος τ' Ανδρονίκου ο γιος,
+κομμένος και σφαμένος κι' <span class="gloss" title="αγνώριστος.">ανεγνώριοτος</span>.
+Το αίμα του σαν βρύση χύνονταν 'ς τη γης,
+και γιατρεμό δεν είχεν η βαθειά πληγή.
+<span class="gloss" title="στέκονται γύρω του, τον βοηθούν ή τον φυλάνε.">Τούρκοι τον παραστέκουν</span> και Ρωμιοί τον κλαιν,
+κι' <span class="gloss" title="κορίτσια ανύπαντρα, παρθένες.">απάρθενα κοράσια</span> τον <span class="gloss" title="τραγουδούν θρηνητικά για έναν νεκρό.">μοιρολογούν</span>.
+"Γιάννο μ', δεν είχες μάννα, μάννα κι' αδερφή,
+δεν είχες και γυναίκα, για να σ' έκλαιγεν;
+-Θαρρώ πως είχα μάννα, μάννα κι' αδερφή,
+κ' η δόλια μου η γυναίκα να την πόρχεται,
+με δυο μαύρα λιθάρια <span class="gloss" title="χτυπώντας το στήθος από πόνο και θλίψη.">στηθοδέρνοντας</span>."
+"Γιάννο μου, δεν σου το είπα, δε σ' <span class="gloss" title="σε συμβούλευα, σε προειδοποιούσα.">αρμήνευα</span>,
+με χίλιους μην τα βάνης και μην πολεμάς;
+-Σώπα, καλέ γυναίκα, και <span class="gloss" title="με κάνεις να νιώθω ντροπή.">ντροπιάζεις με</span>.
+Εγώ είμαι ο <span class="gloss" title="πολύ γενναίος.">ανδρειωμένος</span>, τ' Ανδρόνικου ο γιος,
+που τρέμει ο κόσμος όλος κι' όλα τα χωριά,
+και τρέμουν τρεις <span class="gloss" title="Οθωμανοί άρχοντες, στρατηγοί.">πασάδες</span> που πολέμαγα.
+Δεν ήσαν μήτε πέντε, μήτε δεκοχτώ,
+εφτά χιλιάδες ήσαν κ' εγώ <span class="gloss" title="εντελώς μόνος.">αμοναχός</span>,
+κι' απ' τοις εφτά χιλιάδες ένας <span class="gloss" title="σώθηκε.">γλύτωσε</span>,
+που χε <span class="gloss" title="τρέξιμο σαν του λαγού, πολύ γρήγορα.">Λαγού πηλάλα</span>, <span class="gloss" title="δύναμη σαν του δράκου, τεράστια.">Δράκου δύναμη</span>,
+και της αγριολαφίνας τα πηδήματα.
+'Σ τα νέφια νέφια πάει, 'ς τα νέφια περπατεί,
+'ς τον ουρανό πετούσε, 'ς τάστρη εχάνονταν.
+Μια <span class="gloss" title="χτύπημα από βέλος.">σαϊττιά</span> μου παίζει μέσα 'ς την καρδιά,
+τη δύναμη μου κόβει κι' όλη την αντρειά."
+      </div>
+    </details>
+
+    <details>
+      <summary>Γλωσσάρι</summary>
+      <ul>
+        <li><strong>ανεγνώριοτος:</strong> αγνώριστος.</li>
+        <li><strong>παραστέκουν:</strong> στέκονται γύρω του, τον βοηθούν ή τον φυλάνε.</li>
+        <li><strong>απάρθενα κοράσια:</strong> κορίτσια ανύπαντρα, παρθένες.</li>
+        <li><strong>μοιρολογούν:</strong> τραγουδούν θρηνητικά για έναν νεκρό.</li>
+        <li><strong>στηθοδέρνοντας:</strong> χτυπώντας το στήθος από πόνο και θλίψη.</li>
+        <li><strong>αρμήνευα:</strong> σε συμβούλευα, σε προειδοποιούσα.</li>
+        <li><strong>ντροπιάζεις με:</strong> με κάνεις να νιώθω ντροπή.</li>
+        <li><strong>ανδρειωμένος:</strong> πολύ γενναίος.</li>
+        <li><strong>πασάδες:</strong> Οθωμανοί άρχοντες, στρατηγοί.</li>
+        <li><strong>αμοναχός:</strong> εντελώς μόνος.</li>
+        <li><strong>γλύτωσε:</strong> σώθηκε.</li>
+        <li><strong>Λαγού πηλάλα:</strong> τρέξιμο σαν του λαγού, πολύ γρήγορα.</li>
+        <li><strong>Δράκου δύναμη:</strong> δύναμη σαν του δράκου, τεράστια.</li>
+        <li><strong>σαϊττιά:</strong> χτύπημα από βέλος.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Καθοδηγητικές ερωτήσεις – «Του Γιάννου, γιου του Ανδρόνικου»</summary>
+      <ol>
+        <li>Πώς περιγράφεται το σώμα του Γιάννου στην αρχή; Τι μας λέει αυτό για τους κινδύνους της δουλειάς του;</li>
+        <li>Πώς μιλά ο ίδιος για τον εαυτό του (καύχηση, πασάδες, χιλιάδες εχθροί);</li>
+        <li>Ποιοι στέκονται γύρω του (Τούρκοι, Ρωμιοί, κορίτσια); Τι εικόνα σχέσεων με τον «άλλο» κόσμο δημιουργείται;</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Μέρος Β – Πίνακας πληροφοριών</summary>
+      <p><strong>Οδηγία:</strong> Συμπληρώνουμε τουλάχιστον 4 γραμμές (2 για καθημερινή ζωή, 2 για σχέσεις).</p>
+
+      <div class="meta-row">
+        <label for="date-omadaG">Ημερομηνία:</label>
+        <input id="date-omadaG" type="date">
+        <label for="section-omadaG">Τμήμα:</label>
+        <input id="section-omadaG" type="text" placeholder="π.χ. Β2">
+      </div>
+
+      <div class="group-name">
+        <label for="group-name-omadaG">Όνομα ομάδας:</label>
+        <input id="group-name-omadaG" type="text" placeholder="Π.χ. Ομάδα Γ">
+      </div>
+
+      <table id="table-omadaG" class="info-table">
+        <thead>
+          <tr>
+            <th>Στίχος ή λέξη-κλειδί από το τραγούδι</th>
+            <th>Τι μας λέει για την καθημερινή ζωή των ακριτών;</th>
+            <th>Τι μας λέει για τις σχέσεις με Άραβες / Σαρακηνούς / Τούρκους;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="print-button"
+              onclick="printTable('table-omadaG','group-name-omadaG','date-omadaG','section-omadaG')">
+        Εκτύπωση πίνακα
+      </button>
+    </details>
+  </section>
+
+  <!-- ΟΜΑΔΑ Δ -->
+  <section id="omadaD" class="tab-content">
+    <h2>Ομάδα Δ – «Του κάστρου της Ωριάς»</h2>
+
+    <div class="image-wrapper">
+      <img src="4.png" alt="Απεικόνιση για το τραγούδι Του κάστρου της Ωριάς">
+    </div>
+
+    <details open>
+      <summary>Μέρος Α – Πρώτη ανάγνωση</summary>
+      <p>
+        Διαβάζουμε το τραγούδι. Σημειώνουμε στο γλωσσάρι τις λέξεις που δεν καταλαβαίνουμε.
+        Ρίχνουμε δεύτερη ματιά: με χρώμα 1 υπογραμμίζουμε στοιχεία για καθημερινή ζωή,
+        με χρώμα 2 στοιχεία για σχέσεις / συγκρούσεις με Άραβες / Σαρακηνούς / Τούρκους.
+      </p>
+      <div class="song-text">
+Όσα κάστρα κι' αν είδα και περπάτησα,
+σαν της Ωριάς το κάστρο δεν ελόγιασα.
+Κάστρο <span class="gloss" title="με γερά θεμέλια, πολύ σταθερό.">θεμελιωμένο</span>, κάστρο <span class="gloss" title="φημισμένο, γνωστό σε πολλούς.">ξακουστό</span>,
+σαράντα <span class="gloss" title="παλιό μέτρο μήκους, περίπου 2 μέτρα.">οργυαίς</span> του ψήλου, δώδεκα πλατύ,
+<span class="gloss" title="έχει στέγη καλυμμένη με μολύβι.">μολύβι σκεπασμένο</span>, <span class="gloss" title="φτιαγμένο, ντυμένο με μάρμαρο.">μαρμαροχυτό</span>,
+με πόρτες <span class="gloss" title="πόρτες από ατσάλι, πολύ γερές.">ατσαλένιαις</span> κι' <span class="gloss" title="κλειδιά από ασήμι.">αργυρά κλειδιά</span>,
+και του <span class="gloss" title="πόρτα με γυαλί, λαμπερή.">γιαλιού η πόρτα</span> στράφτει μάλαμα.
+<span class="gloss" title="Τούρκος στρατηγός / στρατός.">Τούρκος</span> το <span class="gloss" title="γυρίζει γύρω γύρω.">τρογυρίζει</span> χρόνους δώδεκα,
+δεν μπορεί να το πάρη το <span class="gloss" title="κάστρο απομονωμένο, μακριά από άλλα.">ερημόκαστρο</span>.
+Κι' ένα σκυλί τουρκάκι, μιας <span class="gloss" title="χριστιανή Ρωμαία/Ελληνίδα γυναίκα.">Ρωμνιάς</span> παιδί,
+'ς τον <span class="gloss" title="εμίρης, μουσουλμάνος άρχοντας.">Αμιρά</span> του πάει και τον προσκυνάει.
+"Αφέντη μ' Αμιρά μου και <span class="gloss" title="προσφώνηση στον σουλτάνο.">σουλτάνε μου</span>,
+αν πάρω γω το κάστρο τι είν' η <span class="gloss" title="αμοιβή, πληρωμή.">ρόγα</span> μου;
+-Χίλια <span class="gloss" title="ασημένια νομίσματα.">άσπρα</span> την ημέρα κι' άλογο καλό,
+και δυο σπαθιά ασημένια για τον πόλεμο.
+
+[….]
+
+Πράσινα ρούχα βγάζει, <span class="gloss" title="τα ρούχα του μοναχού.">ράσα</span> φόρεσε.
+Τον πύργο πύργο πάει και <span class="gloss" title="κάνει γύρους γύρω από τον πύργο.">γυροβολάει</span>,
+'ς την πόρτα πάει και στέκει και παρακαλεί.
+"Για άνοιξε άνοιξε πόρτα, πόρτα της Ωριάς,
+πόρτα της μαυρομάτας της βασίλισσας.
+-Φεύγα απ' αυτού, βρε Τούρκε, βρε <span class="gloss" title="βρισιά προς τον Τούρκο.">σκυλότουρκε</span>.
+-Μα το σταυρό, κυρά μου, μα την Παναγιά,
+εγώ δεν είμαι Τούρκος ουδέ <span class="gloss" title="Τούρκος από το Ικόνιο (και γενικότερα Τούρκος της Μικράς Ασίας).">Κόνιαρος</span>,
+είμαι <span class="gloss" title="μικρός καλόγηρος.">καλογεράκι</span> απ' ασκηταριό.
+
+[…..]
+
+<span class="gloss" title="ξεγελάστηκε, εξαπατήθηκε.">Γελάστηκε</span> μια κόρη, πάει, τον άνοιξε.
+Όσο ν' <span class="gloss" title="ανοίξει λίγο.">ανοίξη</span> η πόρτα, χίλιοι εμπήκανε,
+κι' όσο να <span class="gloss" title="ανοίξει λίγο.">μισανοίξη</span>, γέμισ' η αυλή,
+κι' όσο να <span class="gloss" title="κλείσει καλά, τελείως.">καλοκλείση</span> η χώρα πάρθηκε.
+Όλοι χυθήκαν 'ς τάσπρα, όλοι 'ς τα <span class="gloss" title="χρυσά νομίσματα.">φλωριά</span>,
+και κείνος εις την κόρη, πού ναι 'ς τα γυαλιά.
+Κ' ή κόρη από τον πύργο κάτω πέταξε,
+μήτε σε πέτρα πέφτει, μήτε σε κλαριά,
+παρά σε Τούρκου χέρια και ξεψύχησε.
+      </div>
+    </details>
+
+    <details>
+      <summary>Γλωσσάρι</summary>
+      <ul>
+        <li><strong>θεμελιωμένο:</strong> με γερά θεμέλια, πολύ σταθερό.</li>
+        <li><strong>ξακουστό:</strong> φημισμένο, γνωστό σε πολλούς.</li>
+        <li><strong>μολύβι σκεπασμένο:</strong> έχει στέγη καλυμμένη με μολύβι.</li>
+        <li><strong>μαρμαροχυτό:</strong> φτιαγμένο, ντυμένο με μάρμαρο.</li>
+        <li><strong>ατσαλένιες πόρτες:</strong> πόρτες από ατσάλι, πολύ γερές.</li>
+        <li><strong>αργυρά κλειδιά:</strong> κλειδιά από ασήμι.</li>
+        <li><strong>γιαλιού η πόρτα:</strong> πόρτα με γυαλί, λαμπερή.</li>
+        <li><strong>τρογυρίζει:</strong> γυρίζει γύρω γύρω.</li>
+        <li><strong>ερημόκαστρο:</strong> κάστρο απομονωμένο, μακριά από άλλα.</li>
+        <li><strong>Ρωμνιά:</strong> χριστιανή Ρωμαία/Ελληνίδα γυναίκα.</li>
+        <li><strong>Αμιράς:</strong> εμίρης, μουσουλμάνος άρχοντας.</li>
+        <li><strong>σουλτάνε μου:</strong> προσφώνηση στον σουλτάνο.</li>
+        <li><strong>ρόγα:</strong> αμοιβή, πληρωμή.</li>
+        <li><strong>άσπρα:</strong> ασημένια νομίσματα.</li>
+        <li><strong>ράσα:</strong> τα ρούχα του μοναχού.</li>
+        <li><strong>γυροβολάει:</strong> κάνει γύρους γύρω από τον πύργο.</li>
+        <li><strong>σκυλότουρκε:</strong> βρισιά προς τον Τούρκο.</li>
+        <li><strong>Κόνιαρος:</strong> Τούρκος από το Ικόνιο / Μικρά Ασία.</li>
+        <li><strong>καλογεράκι:</strong> μικρός καλόγηρος.</li>
+        <li><strong>γελάστηκε:</strong> ξεγελάστηκε, εξαπατήθηκε.</li>
+        <li><strong>μισανοίξει:</strong> ανοίξει λίγο.</li>
+        <li><strong>καλοκλείσει:</strong> κλείσει καλά, τελείως.</li>
+        <li><strong>φλωριά:</strong> χρυσά νομίσματα.</li>
+        <li><strong>στα γυαλιά:</strong> στα γυάλινα παράθυρα/θαλάμους του πύργου.</li>
+        <li><strong>μαυρομάτας:</strong> με μαύρα μάτια (η όμορφη κόρη).</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Καθοδηγητικές ερωτήσεις – «Του κάστρου της Ωριάς»</summary>
+      <ol>
+        <li>Πώς περιγράφεται το κάστρο (ύψος, υλικά, πόρτες); Τι φανερώνει για τη ζωή στα σύνορα;</li>
+        <li>Πόσα χρόνια προσπαθούν οι Τούρκοι να το πάρουν; Τι σημαίνει αυτό για την καθημερινότητα των ανθρώπων μέσα στο κάστρο;</li>
+        <li>Πώς τελικά πέφτει το κάστρο; Τι μας δείχνει αυτό για τον πόλεμο και τις σχέσεις με τους μουσουλμάνους ηγέτες;</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Μέρος Β – Πίνακας πληροφοριών</summary>
+      <p><strong>Οδηγία:</strong> Συμπληρώνουμε τουλάχιστον 4 γραμμές (2 για καθημερινή ζωή, 2 για σχέσεις).</p>
+
+      <div class="meta-row">
+        <label for="date-omadaD">Ημερομηνία:</label>
+        <input id="date-omadaD" type="date">
+        <label for="section-omadaD">Τμήμα:</label>
+        <input id="section-omadaD" type="text" placeholder="π.χ. Β2">
+      </div>
+
+      <div class="group-name">
+        <label for="group-name-omadaD">Όνομα ομάδας:</label>
+        <input id="group-name-omadaD" type="text" placeholder="Π.χ. Ομάδα Δ">
+      </div>
+
+      <table id="table-omadaD" class="info-table">
+        <thead>
+          <tr>
+            <th>Στίχος ή λέξη-κλειδί από το τραγούδι</th>
+            <th>Τι μας λέει για την καθημερινή ζωή των ακριτών;</th>
+            <th>Τι μας λέει για τις σχέσεις με Άραβες / Σαρακηνούς / Τούρκους;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="print-button"
+              onclick="printTable('table-omadaD','group-name-omadaD','date-omadaD','section-omadaD')">
+        Εκτύπωση πίνακα
+      </button>
+    </details>
+  </section>
+
+  <!-- ΟΜΑΔΑ Ε -->
+  <section id="omadaE" class="tab-content">
+    <h2>Ομάδα Ε – «Το άσμα του Αρμούρη»</h2>
+
+    <div class="image-wrapper">
+      <img src="5.png" alt="Απεικόνιση για το τραγούδι Το άσμα του Αρμούρη">
+    </div>
+
+    <details open>
+      <summary>Μέρος Α – Πρώτη ανάγνωση</summary>
+      <p>
+        Διαβάζουμε το τραγούδι. Σημειώνουμε στο γλωσσάρι τις λέξεις που δεν καταλαβαίνουμε.
+        Ρίχνουμε δεύτερη ματιά: με χρώμα 1 υπογραμμίζουμε στοιχεία για καθημερινή ζωή,
+        με χρώμα 2 στοιχεία για σχέσεις / συγκρούσεις με Άραβες / Σαρακηνούς / Τούρκους.
+      </p>
+      <div class="song-text">
+<span class="gloss" title="Άραβας πολεμιστής της εποχής.">Σαρακηνός</span> εστέκετον, στέκει, αναγελά τον:
+"<span class="gloss" title="δυνατά, γρήγορα άλογα.">Σαρακηνοί έχουν φαριά</span>, που διώχνουν τους αέρες,
+την <span class="gloss" title="φάσσα, είδος αγριοπεριστεριού.">φάσαν</span> και την <span class="gloss" title="πέρδικα.">πέρδικαν</span> από πτερού την παίρνουν,
+και τον <span class="gloss" title="λαγό.">λαγόν</span> στον ανήφορον από δρομού τον σώνουν,
+<span class="gloss" title="εδώ: τα χαϊδεύουν, τα φροντίζουν (για τα άλογα).">κρατούν και κολακεύουν</span> τα και <span class="gloss" title="τα αφήνουν να κινούνται ελεύθερα.">ελεύθερα τα αφήνουν</span>,
+και πάλιν Δ' όταν τους φανεί, τρέχουσι, πιάνουσιν τα,
+και τον <span class="gloss" title="ο ποταμός Ευφράτης, μεγάλο ποτάμι – σύνορο.">Αφράτην ποταμόν</span> ουκ ημπορούν περάσαι.
+Και σύ με το <span class="gloss" title="άλογο.">παρίππιν</span> σου θέλεις να τον περάσεις;"
+Το να τ' ακούσει ο νεότερος, πολλήν μανιαν πήρεν
+<span class="gloss" title="τα σπιρούνια, μεταλλικά εξαρτήματα στη φτέρνα για να σπρώχνεις το άλογο.">Πτερνιστηρέαν</span> τον <span class="gloss" title="το μαύρο άλογό του.">μαύρον του</span>, δια να περάσει πέρα.
+Ήτον ο Αφράτης <span class="gloss" title="ορμητικός.">δυνατός</span>, ήτον και <span class="gloss" title="με πολύ λάσπη.">βουρκωμένος</span>,
+ειχεν και <span class="gloss" title="βαθιά, δυνατά κύματα.">κύματα βαθέα</span>, ήτον και <span class="gloss" title="φουσκωμένος από τα νερά.">αποχυμένος</span>,
+<span class="gloss" title="τα σπιρούνια, μεταλλικά εξαρτήματα στη φτέρνα για να σπρώχνεις το άλογο.">πτερνιστηρέαν</span> τον μαύρον του κρούει τον και υπάγει.
+      </div>
+    </details>
+
+    <details>
+      <summary>Γλωσσάρι</summary>
+      <ul>
+        <li><strong>Σαρακηνός:</strong> Άραβας πολεμιστής της εποχής.</li>
+        <li><strong>φαριά:</strong> δυνατά, γρήγορα άλογα.</li>
+        <li><strong>φάσαν:</strong> φάσσα, είδος αγριοπεριστεριού.</li>
+        <li><strong>πέρδικαν:</strong> πέρδικα.</li>
+        <li><strong>λαγόν:</strong> λαγό.</li>
+        <li><strong>από πτερού την παίρνουν:</strong> τη χτυπούν στον αέρα, πριν προλάβει να φύγει.</li>
+        <li><strong>από δρομού τον σώνουν:</strong> τον πιάνουν την ώρα που τρέχει.</li>
+        <li><strong>κολακεύουν:</strong> εδώ: τα χαϊδεύουν, τα φροντίζουν (για τα άλογα).</li>
+        <li><strong>ελεύθερα τα αφήνουν:</strong> τα αφήνουν να κινούνται ελεύθερα.</li>
+        <li><strong>Αφράτης ποταμός:</strong> ο ποταμός Ευφράτης, μεγάλο ποτάμι – σύνορο.</li>
+        <li><strong>δυνατός (ποταμός):</strong> ορμητικός.</li>
+        <li><strong>βουρκωμένος:</strong> με πολύ λάσπη.</li>
+        <li><strong>κύματα βαθέα:</strong> βαθιά, δυνατά κύματα.</li>
+        <li><strong>αποχυμένος:</strong> φουσκωμένος από τα νερά.</li>
+        <li><strong>πτερνιστηρέα:</strong> τα σπιρούνια.</li>
+        <li><strong>μαύρον του:</strong> το μαύρο άλογό του.</li>
+        <li><strong>παρίππιν:</strong> άλογο.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Καθοδηγητικές ερωτήσεις – «Το άσμα του Αρμούρη»</summary>
+      <ol>
+        <li>Για ποια κατορθώματα των αλόγων καυχιέται ο Σαρακηνός (κυνήγι πουλιών, λαγών κτλ.);</li>
+        <li>Πώς περιγράφεται ο ποταμός Αφράτης; Τι είδους σύνορο είναι;</li>
+        <li>Πώς αντιδρά ο νεότερος ακρίτης στην πρόκληση; Τι μας λέει αυτό για τον χαρακτήρα και την καθημερινή του «δουλειά»;</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Μέρος Β – Πίνακας πληροφοριών</summary>
+      <p><strong>Οδηγία:</strong> Συμπληρώνουμε τουλάχιστον 4 γραμμές (2 για καθημερινή ζωή, 2 για σχέσεις).</p>
+
+      <div class="meta-row">
+        <label for="date-omadaE">Ημερομηνία:</label>
+        <input id="date-omadaE" type="date">
+        <label for="section-omadaE">Τμήμα:</label>
+        <input id="section-omadaE" type="text" placeholder="π.χ. Β2">
+      </div>
+
+      <div class="group-name">
+        <label for="group-name-omadaE">Όνομα ομάδας:</label>
+        <input id="group-name-omadaE" type="text" placeholder="Π.χ. Ομάδα Ε">
+      </div>
+
+      <table id="table-omadaE" class="info-table">
+        <thead>
+          <tr>
+            <th>Στίχος ή λέξη-κλειδί από το τραγούδι</th>
+            <th>Τι μας λέει για την καθημερινή ζωή των ακριτών;</th>
+            <th>Τι μας λέει για τις σχέσεις με Άραβες / Σαρακηνούς / Τούρκους;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="print-button"
+              onclick="printTable('table-omadaE','group-name-omadaE','date-omadaE','section-omadaE')">
+        Εκτύπωση πίνακα
+      </button>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // Tabs λειτουργία
+  const tabButtons = document.querySelectorAll('.tab-button');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+
+      tabButtons.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Εκτύπωση πίνακα + στοιχεία ομάδας
+  function printTable(tableId, groupNameInputId, dateInputId, sectionInputId) {
+    const table = document.getElementById(tableId);
+    const groupNameInput = document.getElementById(groupNameInputId);
+    const dateInput = document.getElementById(dateInputId);
+    const sectionInput = document.getElementById(sectionInputId);
+
+    const groupName = groupNameInput && groupNameInput.value
+      ? groupNameInput.value.trim()
+      : '';
+
+    const rawDate = dateInput && dateInput.value
+      ? dateInput.value.trim()  // μορφή yyyy-mm-dd από το input type="date"
+      : '';
+
+    let formattedDate = '';
+    if (rawDate) {
+      const parts = rawDate.split('-'); // [yyyy, mm, dd]
+      if (parts.length === 3) {
+        formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`; // dd/mm/yyyy
+      } else {
+        formattedDate = rawDate; // fallback αν κάτι πάει στραβά
+      }
+    }
+
+    const sectionVal = sectionInput && sectionInput.value
+      ? sectionInput.value.trim()
+      : '';
+
+    let metaHtml = '';
+    if (groupName) metaHtml += `<p><strong>Όνομα ομάδας:</strong> ${groupName}</p>`;
+    if (formattedDate) metaHtml += `<p><strong>Ημερομηνία:</strong> ${formattedDate}</p>`;
+    if (sectionVal) metaHtml += `<p><strong>Τμήμα:</strong> ${sectionVal}</p>`;
+
+    const win = window.open('', '_blank');
+
+    win.document.write(`
+      <html lang="el">
+      <head>
+        <meta charset="UTF-8">
+        <title>Εκτύπωση πίνακα</title>
+        <style>
+          body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            color: #000;
+            background: #fff;
+          }
+          h1 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+          }
+          th, td {
+            border: 1px solid #000;
+            padding: 6px;
+            vertical-align: top;
+          }
+          th {
+            background: #eee;
+            text-align: left;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Πίνακας πληροφοριών</h1>
+        ${metaHtml}
+        ${table.outerHTML}
+      </body>
+      </html>
+    `);
+
+    win.document.close();
+    win.focus();
+    win.print();
+  }
+</script>
+
+</body>
+</html>
